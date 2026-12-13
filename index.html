@@ -13,11 +13,17 @@
     <!-- Header -->
     <header>
         <h1>🌱 Habitly</h1>
-        <p>Friday, 5 December</p>
+       <p id="currentDate"></p>
         <p>Small habits. Big changes.</p>
     </header>
 
     <main>
+
+<section class="quote-section">
+    <h2>✨ Daily Inspiration</h2>
+    <blockquote id="quoteText">Loading...</blockquote>
+    <p id="quoteAuthor"></p>
+</section>
 
         <!-- Summary Section -->
        
@@ -27,7 +33,7 @@
     <div class="summary-grid">
 
         <article class="stat-card">
-            <h3>3/5</h3>
+           <h3 id="doneToday">0/5</h3>
             <p>Done Today</p>
         </article>
 
@@ -46,44 +52,37 @@
 
 
         <!-- Habit Cards Section -->
-        <section class="habits-section">
-            <h2>Your Daily Habits</h2>
-<div class="habit-grid">
-            <article class="habit-card">
-                <h3>💧 Drink Water</h3>
-                <p>Stay hydrated throughout the day.</p>
-                <p>🔥 7 day streak</p>
-                <button>Complete</button>
-            </article>
+        
+<section class="habits-section">
+    <h2>Your Daily Habits</h2>
 
-            <article class="habit-card">
-                <h3>📚 Read a Book</h3>
-                <p>Read at least 10 pages today.</p>
-                <p>🔥 5 day streak</p>
-                <button>Complete</button>
-            </article>
+    <form id="habitForm" class="habit-form">
+        <input
+            type="text"
+            id="habitName"
+            placeholder="Enter a new habit..."
+        >
 
-            <article class="habit-card">
-                <h3>🏃 Exercise</h3>
-                <p>Move your body and stay active.</p>
-                <p>🔥 12 day streak</p>
-                <button>Complete</button>
-            </article>
+        <select id="habitEmoji">
+            <option value="🌱">🌱</option>
+            <option value="💧">💧</option>
+            <option value="📚">📚</option>
+            <option value="🏃">🏃</option>
+            <option value="🧘">🧘</option>
+            <option value="✍️">✍️</option>
+            <option value="🎨">🎨</option>
+            <option value="🎯">🎯</option>
+        </select>
 
-            <article class="habit-card">
-                <h3>🧘 Meditation</h3>
-                <p>Take a moment to relax your mind.</p>
-                <p>🔥 3 day streak</p>
-                <button>Complete</button>
-            </article>
+        <button type="submit">+ Add Habit</button>
+    </form>
 
-            <article class="habit-card">
-                <h3>✍️ Journaling</h3>
-                <p>Write down your thoughts today.</p>
-                <p>🔥 9 day streak</p>
-                <button>Complete</button>
-            </article>
+    <p id="habitMessage"></p>
+
+
+            <div class="habit-grid" id="habitGrid">
 </div>
+
         </section>
 
     </main>
@@ -93,5 +92,6 @@
         <p>Built with the CodGen Frontend Internship | codgen.in</p>
     </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
