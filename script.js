@@ -294,7 +294,7 @@ function renderHabits() {
                 <div class="habit-info">
                     <span class="habit-emoji">${habit.emoji}</span>
                     <h3>${escapeHTML(habit.name)}</h3>
-                    <p>🔥 ${streak} day streak</p>
+                    <p>🔥 <span class="streak-number">${streak}</span> day streak</p>
                 </div>
 
                 <div class="habit-actions">
@@ -515,3 +515,48 @@ setupFilters();
 displayCurrentDate();
 renderHabits();
 loadDailyQuote();
+
+
+// ===============================
+// DARK MODE TOGGLE
+// ===============================
+
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+
+    if (theme === "dark") {
+        themeToggle.textContent = "☀️";
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+    } else {
+        themeToggle.textContent = "🌙";
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    }
+}
+
+function initializeTheme() {
+    const savedTheme = localStorage.getItem("habitlyTheme");
+
+    if (savedTheme) {
+        setTheme(savedTheme);
+    } else {
+        const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches;
+
+        setTheme(prefersDark ? "dark" : "light");
+    }
+}
+
+initializeTheme();
+
+themeToggle.addEventListener("click", function() {
+    const currentTheme =
+        document.documentElement.dataset.theme || "light";
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    setTheme(newTheme);
+    localStorage.setItem("habitlyTheme", newTheme);
+});

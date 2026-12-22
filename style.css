@@ -1,13 +1,45 @@
-```css
+
 :root {
+    /* Light theme */
     --navy: #0B1F3A;
     --teal: #14B8A6;
     --background: #F8FAFC;
+    --card: #FFFFFF;
     --white: #FFFFFF;
+    --text: #0B1F3A;
     --muted: #64748B;
     --light-teal: #CCFBF1;
+    --quote-bg: #E0F2FE;
+    --border: #CBD5E1;
+    --chart-track: #E2E8F0;
+    --button-hover: #0F9488;
+    --success: #0F766E;
+    --header-muted: #CBD5E1;
+    --shadow: 0 4px 12px rgba(11, 31, 58, 0.06);
+    --shadow-hover: 0 8px 20px rgba(11, 31, 58, 0.10);
+
     --spacing: 8px;
     --card-radius: 12px;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --navy: #0B1220;
+    --teal: #14B8A6;
+    --background: #0B1220;
+    --card: #14213A;
+    --white: #F1F5F9;
+    --text: #E2E8F0;
+    --muted: #A8B5C7;
+    --light-teal: #123B3B;
+    --quote-bg: #142B43;
+    --border: #334155;
+    --chart-track: #334155;
+    --button-hover: #0D9488;
+    --success: #5EEAD4;
+    --header-muted: #CBD5E1;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.30);
 }
 
 /* Reset */
@@ -17,11 +49,29 @@
     box-sizing: border-box;
 }
 
+/* Smooth theme transitions */
+body,
+header,
+.quote-section,
+.stat-card,
+.chart-section,
+.habit-card,
+.filter-btn,
+.habit-form input,
+.habit-form select,
+footer {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
 /* Body */
 body {
     font-family: 'Inter', Arial, sans-serif;
     background-color: var(--background);
-    color: var(--navy);
+    color: var(--text);
     line-height: 1.6;
     min-height: 100vh;
     display: flex;
@@ -44,7 +94,7 @@ header h1 {
 }
 
 header p {
-    color: #CBD5E1;
+    color: var(--header-muted);
     font-size: 15px;
 }
 
@@ -75,7 +125,7 @@ main {
 .quote-section {
     margin-bottom: 40px;
     padding: 28px 32px;
-    background: #E0F2FE;
+    background: var(--quote-bg);
     border-radius: var(--card-radius);
     text-align: center;
 }
@@ -88,7 +138,7 @@ main {
 .quote-section blockquote {
     font-size: 18px;
     font-style: italic;
-    color: var(--navy);
+    color: var(--text);
 }
 
 .quote-section p {
@@ -105,10 +155,10 @@ main {
 }
 
 .stat-card {
-    background: var(--white);
+    background: var(--card);
     padding: 24px;
     border-radius: var(--card-radius);
-    box-shadow: 0 4px 12px rgba(11, 31, 58, 0.06);
+    box-shadow: var(--shadow);
     border-bottom: 4px solid var(--teal);
 }
 
@@ -125,10 +175,10 @@ main {
 
 /* Weekly Chart */
 .chart-section {
-    background: var(--white);
+    background: var(--card);
     padding: 28px;
     border-radius: var(--card-radius);
-    box-shadow: 0 4px 12px rgba(11, 31, 58, 0.06);
+    box-shadow: var(--shadow);
 }
 
 .chart-section > p {
@@ -166,7 +216,7 @@ main {
     width: 100%;
     max-width: 48px;
     height: 150px;
-    background: #E2E8F0;
+    background: var(--chart-track);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -177,11 +227,12 @@ main {
     left: 0;
     width: 100%;
     border-radius: 8px 8px 0 0;
-    transition: height 0.5s ease;
+    background: var(--teal);
+    transition: height 0.6s ease;
 }
 
 .chart-day.today .chart-bar {
-    background: var(--navy);
+    background: var(--teal);
 }
 
 .chart-day.today .chart-label {
@@ -206,9 +257,11 @@ main {
 .habit-form input,
 .habit-form select {
     padding: 12px;
-    border: 1px solid #CBD5E1;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 15px;
+    background: var(--card);
+    color: var(--text);
 }
 
 .habit-form input {
@@ -227,11 +280,11 @@ main {
 }
 
 .habit-form button:hover {
-    background: #0F9488;
+    background: var(--button-hover);
 }
 
 #habitMessage {
-    color: #0F766E;
+    color: var(--success);
     margin-bottom: 16px;
 }
 
@@ -245,9 +298,9 @@ main {
 
 .filter-btn {
     padding: 10px 18px;
-    border: 1px solid #CBD5E1;
-    background: var(--white);
-    color: var(--navy);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
     border-radius: 20px;
     cursor: pointer;
     font-weight: 600;
@@ -256,7 +309,7 @@ main {
 
 .filter-btn:hover {
     border-color: var(--teal);
-    color: #0F9488;
+    color: var(--teal);
 }
 
 .filter-btn.active {
@@ -273,16 +326,16 @@ main {
 }
 
 .habit-card {
-    background: var(--white);
+    background: var(--card);
     padding: 24px;
     border-radius: var(--card-radius);
-    box-shadow: 0 4px 12px rgba(11, 31, 58, 0.06);
+    box-shadow: var(--shadow);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .habit-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(11, 31, 58, 0.10);
+    box-shadow: var(--shadow-hover);
 }
 
 .habit-card h3 {
@@ -398,4 +451,119 @@ footer {
         font-size: 11px;
     }
 }
-```
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Header theme toggle */
+.header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.theme-toggle {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.08);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 4px;
+}
+/* Habit card fade-in animation */
+.habit-card {
+    animation: fadeIn 0.4s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Complete button pop animation */
+.habit-card.completed button {
+    animation: buttonPop 0.25s ease;
+}
+
+@keyframes buttonPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+/* Weekly chart bar animation */
+.chart-bar {
+    animation: growBar 0.7s ease-out;
+}
+
+@keyframes growBar {
+    from {
+        height: 0;
+    }
+}
+/* Streak number bump animation */
+.streak-number {
+    display: inline-block;
+    animation: streakBump 0.5s ease;
+}
+
+@keyframes streakBump {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+/* Minimum touch target size */
+button {
+    min-height: 44px;
+}
+/* Keyboard focus accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
